@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda con Carrito</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        #cart-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            background: white;
+            color: #111;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .btn {
+            margin-top: 12px;
+            background: #111;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* 🔥 Panel del carrito */
+        #cart {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        #cart.open {
+            right: 0;
+        }
+
+        #cart h2 {
+            text-align: center;
+        }
+
+        #cart-items {
+            margin-top: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        #total {
+            font-size: 20px;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        🛒 Mi Tienda Online
+        <div id="cart-btn" onclick="toggleCart()">Carrito</div>
+    </header>
+
+    <div class="container">
+
+        <div class="product">
+            <img src="https://i.imgur.com/8Qf4sKX.jpeg">
+            <h3>Playera Negra</h3>
+            <p>$150</p>
+            <button class="btn" onclick="addToCart('Playera Negra', 150)">Agregar al carrito</button>
+        </div>
+
+        <div class="product">
+            <img src="https://i.imgur.com/rm5yH8H.jpeg">
+            <h3>Tenis Deportivos</h3>
+            <p>$450</p>
+            <button class="btn" onclick="addToCart('Tenis Deportivos', 450)">Agregar al carrito</button>
+        </div>
+
+        <div class="product">
+            <img src="https://i.imgur.com/hDptuEH.jpeg">
+            <h3>Gorra Premium</h3>
+            <p>$120</p>
+            <button class="btn" onclick="addToCart('Gorra Premium', 120)">Agregar al carrito</button>
+        </div>
+
+    </div>
+
+    <!-- 🔥 Panel del carrito -->
+    <div id="cart">
+        <h2>Carrito</h2>
+        <div id="cart-items"></div>
+        <div id="total">Total: $0</div>
+    </div>
+
+    <script>
+        let cart = [];
+        
+        function toggleCart() {
+            document.getElementById("cart").classList.toggle("open");
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+        }
+
+        function updateCart() {
+            let container = document.getElementById("cart-items");
+            container.innerHTML = "";
+
+            let total = 0;
+
+            cart.forEach(item => {
+                total += item.price;
+
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>$${item.price}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById("total").innerText = "Total: $" + total;
+        }
+    </script>
+
+</body>
+</html>
